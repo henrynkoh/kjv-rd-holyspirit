@@ -1,8 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fafaf9;
+  --foreground: #1c1917;
+  --sidebar-bg: rgba(255, 255, 255, 0.85);
+  --sidebar-border: rgba(0, 0, 0, 0.06);
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --card-bg: #ffffff;
+  --gradient-start: #4f46e5;
+  --gradient-mid: #7c3aed;
+  --gradient-end: #c026d3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0c0a09;
+    --foreground: #fafaf9;
+    --sidebar-bg: rgba(28, 25, 23, 0.9);
+    --sidebar-border: rgba(255, 255, 255, 0.08);
+    --card-bg: #1c1917;
+  }
 }
 
 @theme inline {
@@ -12,15 +30,38 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Smooth scroll offset for fixed sidebar + sticky header */
+section[id] {
+  scroll-margin-top: 1.5rem;
+}
+
+/* Sidebar nav link active state when section is in view (optional enhancement) */
+.nav-link {
+  @apply block rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200;
+}
+.nav-link:hover {
+  @apply bg-indigo-500/10 text-indigo-600 dark:bg-indigo-400/20 dark:text-indigo-300;
+}
+.nav-link:active {
+  @apply scale-[0.98];
+}
+
+/* Card hover lift */
+.section-card {
+  @apply transition-all duration-300;
+}
+.section-card:hover {
+  @apply shadow-lg shadow-indigo-500/5 dark:shadow-indigo-500/10;
+}
+
+/* GitHub button pulse on hover */
+.github-float:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 40px -10px rgba(79, 70, 229, 0.4);
 }

@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KJV & 흠정역 — 성령 설교 성경 구절
 
-## Getting Started
+A Next.js app that collects **KJV-only** Bible verses aligned with the Holy Spirit sermon content, presents them in **tables by category**, with each verse shown in **KJV** followed by **흠정역 한글성경전서** (Korean).
 
-First, run the development server:
+---
+
+## Quickstarter (5 minutes)
+
+1. **Clone or download** the project, then in the project folder run:
+   ```bash
+   npm install
+   npm run dev
+   ```
+2. Open **http://localhost:3000** in your browser.
+3. Use the **category links** at the top to jump to any section; each table shows **Reference | KJV | 흠정역 (한글)**.
+4. To **edit verses**: open `src/data/verses.ts`, change `ref`, `kjv`, or `krv` as needed, save — the page will hot-reload.
+
+**Docs:** [Manual](docs/MANUAL.md) · [Tutorial](docs/TUTORIAL.md) · [Quickstarter](docs/QUICKSTART.md) · [Ad copy (Facebook, Instagram, blog, email, etc.)](docs/ads/README.md)
+
+---
+
+## Purpose
+
+- Collect all Bible verses that align with the sermon (faith, Psalm 35, Holy Spirit, spirit/soul/body, creation, inner man vs flesh, Adam/fall/curse, one new man, resurrection, inheritance, fellowship, new heaven and earth, darkness/Satan, redemption, led by Spirit).
+- **Source for verses: KJV Bible only.** No other sources used for verse selection or English text.
+- Korean column: **흠정역 한글성경전서** only.
+- List by category, no redundancy or omissions within the defined categories.
+
+## Run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Data
 
-To learn more about Next.js, take a look at the following resources:
+- **`src/data/verses.ts`** — Categories and verse rows. Each row: `ref`, `kjv`, `krv` (흠정역 한글). Edit here to add verses or correct Korean from 흠정역 한글성경전서.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## GitHub link (bottom-right)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Set your repo URL so the floating "GitHub" button points to your repository:
 
-## Deploy on Vercel
+```bash
+# .env.local
+NEXT_PUBLIC_GITHUB_URL=https://github.com/your-username/kjv-rd-holyspirit
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+If unset, the button links to `https://github.com`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Tech
+
+- Next.js (App Router), TypeScript, Tailwind CSS.
